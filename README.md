@@ -2,16 +2,25 @@
 
 Ứng dụng điểm danh bằng QR: **FastAPI + SQLAlchemy 2.x + Jinja2**, 3 loại QR, mặc định SQLite (đổi `DATABASE_URL` sang PostgreSQL khi triển khai).
 
+## Video demo
+
+[Xem video demo trên Google Drive](https://drive.google.com/drive/folders/1hD8rAyhlVad0eFQqAyW7XN9XlcB2EtWG?usp=sharing)
+
 ## Chạy
 
+Trên Windows, giải nén hoặc clone repo rồi **nháy đúp `run.cmd`**.
+
+Tài khoản demo: **admin / lygialuan12345**.
+
+Hoặc chạy từ PowerShell:
+
 ```powershell
-.\run.ps1                  # port 8003 + ngrok
-.\run.ps1 -NoNgrok         # chỉ local
+.\run.ps1                  # local port 8003
+.\run.ps1 -Ngrok           # HTTPS tunnel (cần ngrok và authtoken)
 .\run.ps1 -Port 8004       # đổi port
 ```
 
-Tự tạo `demo/.venv`, cài requirements, chạy `alembic upgrade head` rồi khởi động app.
-Mặc định: `http://localhost:8003` · **admin / lygialuan12345**
+Mặc định: `http://localhost:8003`. Nếu port đang được sử dụng, script tự chọn port tiếp theo. Đóng cửa sổ server hoặc nhấn `Ctrl+C` để dừng.
 
 Chạy tay:
 
@@ -36,7 +45,7 @@ Test: `cd demo; python -m pytest -q` → 18 passed.
 | `DIGITAL_TICKET` | `/v/{public_id}?s={hmac}` | Nhập email + SĐT, staff xác nhận đúng một lần |
 | `EVENT_CHECKIN`  | `/e/{public_id}`          | Tự điểm danh bằng mã sinh viên + kiểm tra GPS |
 
-QR được gắn thiết bị bằng `HMAC-SHA256(secret, token|deviceId)` (16 hex); sai thiết bị trả `403`.
+QR được gắn thiết bị bằng `HMAC-SHA256(secret, qr-device|token|deviceId)` (16 hex); sai thiết bị trả `403`.
 
 ## Cấu trúc
 
@@ -50,7 +59,9 @@ demo/
   migrations/       6 migration Alembic
   templates/ static/ tests/
 docs/presentation.pptx   slide seminar
-run.ps1                  chạy một lệnh
+run.cmd                  nháy đúp để chạy demo trên Windows
+run.ps1                  thiết lập và khởi động ứng dụng
+video.txt                đường dẫn video demo
 ```
 
 ## Endpoint chính
@@ -78,4 +89,4 @@ run.ps1                  chạy một lệnh
 | `QR_PUBLIC_BASE_URL`  | Origin gắn vào QR; production phải là HTTPS      |
 | `QR_VALIDITY_SECONDS` | Thời hạn vé                                      |
 
-Bảo mật chi tiết: [SECURITY.md](../SECURITY.md).
+Bảo mật chi tiết: [demo/security.py](demo/security.py) và [demo/routes.py](demo/routes.py).

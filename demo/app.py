@@ -182,8 +182,7 @@ def create_staff(
                 if not events:
                     raise SystemExit("Staff account requires at least one active event")
                 session.add_all(
-                    EventStaff(user_id=user.id, event_id=event.id)
-                    for event in events
+                    EventStaff(user_id=user.id, event_id=event.id) for event in events
                 )
             else:
                 if event_id is None or session.get(Event, event_id) is None:
